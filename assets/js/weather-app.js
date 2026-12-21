@@ -105,37 +105,86 @@
   }
 
   /* ---------- Rendering ---------- */
-  function renderSkeleton() {
-    grid.innerHTML = Array.from({ length: 12 }, () => `
-      <li class="month month--skeleton" aria-hidden="true">
-        <span class="skel skel--name"></span>
-        <span class="skel skel--temp"></span>
-        <span class="skel skel--badge"></span>
-      </li>`).join('');
-    grid.setAttribute('aria-busy', 'true');
-  }
+  const card = $('waveCard');
+  const summary = $('waveSummary');
+  const tones = { cold: '#28679c', ideal: '#14745b', moderate: '#946300', hot: '#b83f31' };
 
   function renderGrid(stats) {
-    grid.innerHTML = stats.map((s) => {
-      const name = MONTHS[s.month];
+    const current = new Date().getMonth();
+    const values = stats.filter(s => !s.empty).map(s => s.avg);
+    if (!values.length) throw new Error('NO_DATA');
+    const low = Math.min(...values);
+    const range = Math.max(...values) - low;
+    const points = stats.map(s => {
+      if (s.empty) return null;
+      const fraction = range ? (s.avg - low) / range : .5;
+      return {
+        x: s.month * 100 + 50,
+        y: 220 - 142 * fraction,
+        color: ['#459ec6','#45aea5','#82b783','#dbb354','#ec9952','#e56948'][Math.round(fraction * 5)]
+      };
+    });
+
+    // Join adjacent monthly averages with horizontal tangents. Leave data gaps open.
+    const stops = [];
+    const paths = [];
+    const dots = [];
+    points.forEach((point, i) => {
+      if (!point) return;
+      const {x, y, color} = point;
+      const prev = points[i - 1];
+      stops.push('<stop offset="' + x / 1200 + '" stop-color="' + color + '"/>');
+      if (prev) {
+        const mid = x - 50;
+        const curve = 'M' + prev.x + ' ' + prev.y + ' C' + mid + ' ' + prev.y + ' ' + mid + ' ' + y + ' ' + x + ' ' + y;
+        paths.push('<path d="' + curve + 'V250H' + prev.x + 'Z" fill="url(#waveColors)" mask="url(#waveFade)"/>' +
+          '<path d="' + curve + '" fill="none" stroke="url(#waveColors)" stroke-width="5" stroke-linecap="round"/>');
+      }
+      dots.push('<circle cx="' + x + '" cy="' + y + '" r="' + (i === current ? 12 : 7) +
+        '" fill="' + (i === current ? '#b78625' : color) + '" stroke="white" stroke-width="3"/>');
+    });
+    grid.innerHTML = '<svg aria-hidden="true" viewBox="0 0 1200 260" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="waveColors" gradientUnits="userSpaceOnUse" x2="1200">' + stops.join('') +
+      '</linearGradient><linearGradient id="waveOpacity" x2="0" y2="100%"><stop stop-color="white" stop-opacity=".45"/><stop offset="1" stop-color="white" stop-opacity=".02"/></linearGradient>' +
+      '<mask id="waveFade"><rect width="1200" height="260" fill="url(#waveOpacity)"/></mask>' +
+      '<pattern id="waveLines" width="100" height="260" patternUnits="userSpaceOnUse"><path d="M50 35V250" stroke="#dfe6ea"/></pattern></defs>' +
+      '<rect width="1200" height="250" fill="url(#waveLines)"/>' + paths.join('') + dots.join('') + '</svg>';
+
+    const buttons = stats.map((s, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'wave-month';
+      const rating = s.empty ? null : rate(s);
+      button.style.setProperty('--tone', rating ? tones[rating.cls] : 'inherit');
+      button.innerHTML = '<span>' + MONTHS[i].slice(0, 3) + (s.empty ? ' No data' :
+        '<b>' + Math.round(s.avg) + '&deg;C</b><small>' + rating.label + '</small>') + '</span>';
+      if (i === current) {
+        button.setAttribute('aria-current','date');
+        const top = points[i] ? points[i].y - 21 : 110;
+        button.insertAdjacentHTML('beforeend','<span class="wave-pin" style="top:' + top + 'px">This month</span>');
+      }
+      button.addEventListener('click', () => select(i));
+      grid.append(button);
+      return button;
+    });
+
+    function select(i) {
+      const s = stats[i];
+      buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === i)));
+      const title = '<div><strong>' + MONTHS[i] + '</strong><small>' + (i === current ? 'Current month' : 'Selected month') + '</small></div>';
       if (s.empty) {
-        return `<li class="month"><h4 class="month__name">${name}</h4><span class="month__badge">No data</span></li>`;
+        summary.innerHTML = title + 'No records available';
+        return;
       }
       const r = rate(s);
-      const tip = `${Math.round(s.min)}° – ${Math.round(s.max)}°C<br>Rainfall: ${Math.round(s.rain)} mm`;
-      return `
-        <li class="month status--${r.cls}" tabindex="0"
-            aria-label="${name}: average ${Math.round(s.avg)} degrees, ${r.label}. Low ${Math.round(s.min)}, high ${Math.round(s.max)}, rainfall ${Math.round(s.rain)} millimetres.">
-          <h4 class="month__name">${name}</h4>
-          <div class="month__row">
-            <span class="month__temp">${Math.round(s.avg)}<small>°C</small></span>
-            ${ICONS[r.icon]}
-          </div>
-          <span class="month__badge">${r.label}</span>
-          <span class="tooltip" role="tooltip">${tip}</span>
-        </li>`;
-    }).join('');
-    grid.removeAttribute('aria-busy');
+      summary.innerHTML = ICONS[r.icon] + title +
+        '<div><strong>' + Math.round(s.max) + '&deg; / ' + Math.round(s.min) + '&deg;C</strong><small>Average high / low</small></div>' +
+        '<div><strong>' + Math.round(s.rain) + ' mm</strong><small>Monthly rainfall</small></div>' +
+        '<div><strong style="color:' + tones[r.cls] + '">' + r.label + '</strong><small>Travel comfort</small></div>';
+    }
+    select(current);
+    card.hidden = false;
+    grid.parentElement.scrollLeft = (current + .5) * grid.offsetWidth / 12 - grid.parentElement.clientWidth / 2;
   }
 
   function renderSummary(place, stats) {
@@ -145,11 +194,13 @@
     bestSummary.textContent = '';
     if (best.length) {
       const strong = document.createElement('strong');
-      strong.textContent = best.length > 3 ? `${best[0]} to ${best[best.length - 1]}` : best.join(', ');
+      strong.textContent = best.join(', ');
       bestSummary.append('Best months: ', strong);
     } else {
-      bestSummary.textContent = 'No month hits the ideal range here. Check the acceptable months in yellow.';
+      bestSummary.textContent = 'No month hits the ideal range here. Compare temperatures below.';
     }
+    $('climateTitle').textContent = 'When is the best time to visit ' + place.name + '?';
+    showMessage('');
     resultHead.hidden = false;
   }
 
@@ -169,7 +220,9 @@
     showMessage('');
     resultHead.hidden = true;
     searchBtn.disabled = true;
-    renderSkeleton();
+    card.hidden = true;
+    showMessage('Loading monthly temperatures...');
+    $('climateTitle').textContent = 'When is the best time to visit?';
 
     try {
       const place = await geocode(query);
@@ -177,8 +230,8 @@
       if (id !== requestId) return;
 
       const stats = aggregateMonthly(daily);
-      renderSummary(place, stats);
       renderGrid(stats);
+      renderSummary(place, stats);
     } catch (err) {
       if (id !== requestId) return;
       grid.innerHTML = '';

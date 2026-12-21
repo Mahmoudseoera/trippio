@@ -3918,3 +3918,85 @@ LEGACY_CSS_BEGIN
 
 LEGACY_CSS_END
 */
+
+/* Mobile Sticky Bottom Booking Bar */
+.mobile-book-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-bottom: 78px;
+  }
+
+  .mobile-book-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--white-color, #fff);
+    border-top: 1px solid var(--color-gray-300, #DDE7E6);
+    box-shadow: 0 -8px 28px rgba(16, 45, 73, .14);
+  }
+
+  .mobile-book-bar__price small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-gray-500, #82909D);
+  }
+
+  .mobile-book-bar__price strong {
+    font-family: var(--font-heading, sans-serif);
+    font-size: 22px;
+    line-height: 1.1;
+    color: var(--main-color, #153B60);
+  }
+
+  .mobile-book-bar__price span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-gray-500, #82909D);
+  }
+
+  .mobile-book-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-book-bar__wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #E3F5EA;
+    color: #1E9B58;
+    font-size: 20px;
+    text-decoration: none;
+  }
+
+  .mobile-book-bar__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--color-second-dark, #176F78);
+    color: var(--white-color, #fff) !important;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+}

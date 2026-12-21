@@ -2,6 +2,7 @@ window.onload = function () {
   // Back to Top
   let progressPath = document.getElementById("progress-path");
   let progressWrap = document.getElementById("progress-wrap");
+  if (!progressPath || !progressWrap) return;
   let pathLength = progressPath.getTotalLength();
   progressPath.style.transition = progressPath.style.webkitTransition = "none";
   progressPath.style.strokeDasharray = pathLength + " " + pathLength;
@@ -31,16 +32,15 @@ window.onload = function () {
     return false;
   };
 };
-(() => {
 
-})();
-
-// Start flatpickr init  //
-document.querySelectorAll("input[type='date']").forEach(function (input) {
-  flatpickr(input, {
-    minDate: "today"
+// Start flatpickr init (only when flatpickr library is loaded on the page)
+if (typeof flatpickr === "function") {
+  document.querySelectorAll("input[type='date']").forEach(function (input) {
+    flatpickr(input, {
+      minDate: "today"
+    });
   });
-});
+}
 
   document.addEventListener('DOMContentLoaded', () => {
 
@@ -398,3 +398,366 @@ document.addEventListener('DOMContentLoaded', function () {
     setActive(defaultItem);
   });
 })();
+
+/* Homepage menu */
+const tripItems = document.querySelectorAll('#mainNav .trip-item');
+if (tripItems.length) {
+  const drawer = document.getElementById('mobileMenu');
+  const opener = document.getElementById('burgerBtn');
+  const closeButton = document.getElementById('mobileMenuClose');
+  const nav = document.getElementById('mainNav');
+  let current;
+  function showSection(next) {
+    current = next;
+    tripItems.forEach(item => {
+      item.querySelector('button').setAttribute('aria-expanded', String(item === next));
+      item.querySelector('.trip-panel').hidden = item !== next;
+    });
+  }
+  tripItems.forEach(item => {
+    const button = item.querySelector('button');
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showSection(item);
+    });
+    button.addEventListener('click', event => {
+      showSection(current === item && !event.detail ? null : item);
+    });
+  });
+  nav.closest('.nav-pill').addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') showSection(null);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!nav.contains(event.target)) showSection(null);
+  });
+  document.addEventListener('focusin', event => {
+    if (current && !current.contains(event.target)) showSection(null);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    current?.querySelector('button').focus();
+    showSection(null);
+    if (!drawer.inert) closeButton.click();
+  });
+  opener.addEventListener('click', () => {
+    drawer.inert = false;
+    opener.setAttribute('aria-expanded', 'true');
+    drawer.querySelectorAll('details').forEach((section, index) => section.open = index === 0);
+    drawer.querySelector('.mobile-menu__panel').scrollTop = 0;
+    closeButton.focus();
+  });
+  function restoreMenuFocus() {
+    drawer.inert = true;
+    opener.setAttribute('aria-expanded', 'false');
+    opener.focus();
+  }
+  closeButton.addEventListener('click', restoreMenuFocus);
+  document.getElementById('mobileMenuOverlay').addEventListener('click', restoreMenuFocus);
+  matchMedia('(max-width:1099px)').addEventListener('change', () => {
+    showSection(null);
+    if (!drawer.inert) closeButton.click();
+  });
+}
+
+/* Combined Language & Currency click-menu switcher */
+(() => {
+  const switcher = document.getElementById('localeSwitcher');
+  const btn = document.getElementById('localeSwitcherBtn');
+  const menu = document.getElementById('localeMenu');
+  if (!switcher || !btn || !menu) return;
+
+  const langCodeEl = document.getElementById('localeLangCode');
+  const currCodeEl = document.getElementById('localeCurrCode');
+
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+    setOpen(willOpen);
+  });
+
+  menu.querySelectorAll('.locale-menu__option').forEach((option) => {
+    option.addEventListener('click', () => {
+      const type = option.dataset.localeType;
+      const code = option.dataset.code;
+      if (!type || !code) return;
+
+      menu.querySelectorAll(`.locale-menu__option[data-locale-type="${type}"]`).forEach((item) => {
+        const isSelected = item === option;
+        item.classList.toggle('is-active', isSelected);
+        item.setAttribute('aria-checked', String(isSelected));
+      });
+
+      if (type === 'lang' && langCodeEl) {
+        langCodeEl.textContent = code;
+        const mobLang = document.querySelector('[aria-controls="mobileLanguageMenu"] .mobile-menu__current-value');
+        if (mobLang) mobLang.textContent = code;
+      } else if (type === 'curr' && currCodeEl) {
+        currCodeEl.textContent = code;
+        const mobCurr = document.querySelector('[aria-controls="mobileCurrencyMenu"] .mobile-menu__current-value');
+        if (mobCurr) mobCurr.textContent = code;
+      }
+    });
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!switcher.contains(e.target) && !menu.hidden) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+})();
+
+/* Build WhatsApp inquiry links with full tour details & absolute tour URL */
+document.addEventListener('DOMContentLoaded', () => {
+  const WHATSAPP_NUMBER = '201067865053';
+
+  document.querySelectorAll('.js-tour-wa').forEach((waLink) => {
+    const card = waLink.closest('.tour-card, .tab-trip');
+    if (!card) return;
+
+    const titleLink = card.querySelector('.tour-title a, .tab-trip__title a');
+    const title = titleLink?.textContent.replace(/\s+/g, ' ').trim() || '';
+    const rawHref = titleLink?.getAttribute('href') || card.querySelector('.tour-cta, .tour-tabs-view')?.getAttribute('href') || '';
+    let tourUrl = window.location.href;
+    if (rawHref) {
+      try {
+        tourUrl = new URL(rawHref, window.location.href).href;
+      } catch (_) {
+        tourUrl = rawHref;
+      }
+    }
+
+    const routeStops = [...card.querySelectorAll('.tour-route li, .tab-trip__route li:not(.line)')]
+      .map((li) => li.textContent.replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    const routeText = routeStops.join(' -> ');
+
+    const duration = card.querySelector('.tour-duration, .tab-trip__duration')?.textContent.replace(/\s+/g, ' ').trim() || '';
+    const price = card.querySelector('.price strong, .tab-trip__price strong')?.textContent.replace(/\s+/g, ' ').trim() || '';
+
+    const lines = ["Hello! I'm interested in this tour:"];
+    if (title) lines.push(`Tour: ${title}`);
+    if (routeText) lines.push(`Route: ${routeText}`);
+    if (duration) lines.push(`Duration: ${duration}`);
+    if (price) lines.push(`Price: ${price}`);
+    if (tourUrl) lines.push(`Link: ${tourUrl}`);
+
+    waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (title && !waLink.getAttribute('aria-label')?.includes(title)) {
+      waLink.setAttribute('aria-label', `Inquire via WhatsApp about ${title}`);
+    }
+  });
+});
+
+// Homepage FAQ topics
+document.querySelectorAll('.questions-layout').forEach(layout => {
+  const tabs = [...layout.querySelectorAll('[role=tab]')];
+  const narrow = matchMedia('(max-width:900px)');
+  const orient = () => layout.querySelector('[role=tablist]').setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+  orient();
+  narrow.addEventListener('change', orient);
+  tabs.forEach((tab, index) => {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    const questions = [...panel.querySelectorAll('details')];
+    const extra = questions.slice(2);
+    if (extra.length) {
+      const more = document.createElement('button');
+      more.type = 'button';
+      const expand = open => {
+        more.textContent = open ? 'Show less' : 'Show more';
+        more.setAttribute('aria-expanded', String(open));
+        extra.forEach(item => {
+          if (!open && item.open) questions[0].open = true;
+          item.hidden = !open;
+        });
+      };
+      expand(false);
+      more.addEventListener('click', () => expand(extra[0].hidden));
+      panel.append(more);
+    }
+    tab.addEventListener('click', () => {
+      tabs.forEach(item => {
+        item.tabIndex = item === tab ? 0 : -1;
+        item.setAttribute('aria-selected', String(item === tab));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== tab;
+      });
+      questions[0].open = true;
+    });
+    tab.addEventListener('keydown', event => {
+      const keys = narrow.matches ? ['ArrowLeft','ArrowRight'] : ['ArrowUp','ArrowDown'];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      const next = tabs[(index + (event.key === keys[0] ? -1 : 1) + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+});
+
+// Guest video reels: auto-derive YouTube thumbnails & bind Fancybox popup reliably
+document.addEventListener('DOMContentLoaded', () => {
+  const reelLinks = document.querySelectorAll('.film-list a[data-fancybox]');
+  if (!reelLinks.length) return;
+
+  function extractYouTubeId(href) {
+    try {
+      const url = new URL(href);
+      if (url.hostname === 'youtu.be') return url.pathname.slice(1).split('/')[0];
+      const v = url.searchParams.get('v');
+      if (v) return v;
+      const m = url.pathname.match(/^\/(?:shorts|embed|v)\/([\w-]{11})/);
+      return m ? m[1] : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  reelLinks.forEach((link) => {
+    const id = extractYouTubeId(link.href);
+    const title = link.dataset.caption || link.innerText.replace(/\s+/g, ' ').trim();
+    if (!link.getAttribute('aria-label')) {
+      link.setAttribute('aria-label', 'Play ' + title);
+    }
+
+    if (id && /^[\w-]{11}$/.test(id)) {
+      const watchUrl = 'https://www.youtube.com/watch?v=' + id;
+      link.href = watchUrl;
+      link.setAttribute('data-src', watchUrl);
+
+      if (!link.querySelector('img')) {
+        const preview = new Image();
+        preview.loading = 'lazy';
+        preview.decoding = 'async';
+        preview.alt = title;
+        preview.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+        link.prepend(preview);
+      }
+    } else if (/\.mp4(\?|$)/i.test(link.href)) {
+      link.setAttribute('data-type', 'html5video');
+      if (!link.querySelector('video, img')) {
+        const preview = document.createElement('video');
+        preview.muted = true;
+        preview.playsInline = true;
+        preview.preload = 'metadata';
+        preview.setAttribute('aria-hidden', 'true');
+        preview.src = link.href + '#t=0.5';
+        link.prepend(preview);
+      }
+    }
+  });
+
+  if (window.Fancybox) {
+    window.Fancybox.bind('[data-fancybox="travel-films"]', {
+      Thumbs: false,
+      Toolbar: {
+        display: ['counter', 'close'],
+      },
+      Html: {
+        youtube: {
+          autoplay: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          enablejsapi: 0,
+        },
+      },
+      on: {
+        reveal: (_, slide) => {
+          const iframe = slide.$iframe || slide.$el?.querySelector('iframe');
+          if (iframe) {
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('allowfullscreen', '');
+          }
+        },
+        done: (_, slide) => {
+          const iframe = slide.$iframe || slide.$el?.querySelector('iframe');
+          if (iframe) {
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            iframe.setAttribute('allowfullscreen', '');
+          }
+        },
+      },
+    });
+  }
+});
+
+/* Live Interactive Tour Filter & Sort Bar */
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('tourFilterBar');
+  const wrapper = document.getElementById('toursWrapper');
+  if (!form || !wrapper) return;
+
+  const destEl = document.getElementById('tfDest');
+  const durEl = document.getElementById('tfDuration');
+  const priceEl = document.getElementById('tfPrice');
+  const sortEl = document.getElementById('tfSort');
+  const submitBtn = document.getElementById('tfSubmitBtn');
+  const showingEl = document.getElementById('tfShowingCount');
+  const destSubEl = document.getElementById('tfDestSub');
+  const emptyMsg = document.getElementById('tfEmpty');
+  const resetBtn = document.getElementById('tfResetBtn');
+  const originalSlides = [...wrapper.querySelectorAll('.swiper-slide')];
+
+  function applyFilterAndSort() {
+    const dest = destEl?.value || '';
+    const dur = durEl?.value || '';
+    const maxPrice = priceEl?.value ? Number(priceEl.value) : Infinity;
+    const sortBy = sortEl?.value || 'recommended';
+
+    const ordered = [...originalSlides];
+    if (sortBy === 'price-asc') {
+      ordered.sort((a, b) => Number(a.dataset.price || 0) - Number(b.dataset.price || 0));
+    } else if (sortBy === 'price-desc') {
+      ordered.sort((a, b) => Number(b.dataset.price || 0) - Number(a.dataset.price || 0));
+    } else if (sortBy === 'duration-asc') {
+      ordered.sort((a, b) => Number(a.dataset.days || 1) - Number(b.dataset.days || 1));
+    }
+
+    let visible = 0;
+    ordered.forEach((slide) => {
+      wrapper.appendChild(slide);
+      const sDest = slide.dataset.dest || '';
+      const sDays = Number(slide.dataset.days || 1);
+      const sPrice = Number(slide.dataset.price || 0);
+
+      let match = true;
+      if (dest && sDest !== dest) match = false;
+      if (dur === '1' && sDays !== 1) match = false;
+      if (dur === '2-4' && (sDays < 2 || sDays > 4)) match = false;
+      if (dur === '5+' && sDays < 5) match = false;
+      if (sPrice > maxPrice) match = false;
+
+      slide.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    const label = `${visible} ${visible === 1 ? 'tour' : 'tours'}`;
+    if (submitBtn) submitBtn.textContent = `Show ${label}`;
+    if (showingEl) showingEl.textContent = `Showing ${visible}`;
+    if (destSubEl) destSubEl.textContent = label;
+    if (emptyMsg) emptyMsg.hidden = visible > 0;
+  }
+
+  [destEl, durEl, priceEl, sortEl].forEach((el) => el?.addEventListener('change', applyFilterAndSort));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    applyFilterAndSort();
+    wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  resetBtn?.addEventListener('click', () => {
+    form.reset();
+    if (sortEl) sortEl.value = 'recommended';
+    applyFilterAndSort();
+  });
+});

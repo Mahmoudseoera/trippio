@@ -320,7 +320,7 @@
                     </svg>
                   </a>
                   <div class="nav-dropdown">
-                    <a href="visa-game.html">Visa Game</a>
+                    <a href="visa-stamp/index.html">Visa Game</a>
                     <a href="puzzles-game.html">Puzzle</a>
                   </div>
                 </li>
@@ -1431,6 +1431,29 @@
     }
 
     /* ── Time tab switching ── */
+    const packageDays = Number(new URLSearchParams(location.search).get('days'));
+    if (Number.isInteger(packageDays) && packageDays >= 4 && packageDays <= 15) {
+      selectTimeTab(document.querySelector('[data-time="days"]'), 'days');
+      const daysInput = document.getElementById('tm-days');
+      const duration = document.getElementById('tm-duration');
+      daysInput.value = packageDays;
+      function syncPackageDays() {
+        if (!daysInput.value || !daysInput.checkValidity()) return;
+        state.days = daysInput.valueAsNumber;
+        let option = [...duration.options].find(item => parseInt(item.text) === state.days);
+        if (!option) {
+          option = new Option(state.days + ' Days / ' + (state.days - 1) + ' Nights');
+          duration.add(option);
+        }
+        duration.value = option.value;
+        updateSidebar();
+      }
+      document.querySelectorAll('.pickup-tab').forEach((tab, index) => tab.classList.toggle('active', index === 1));
+      state.travelType = 'Full Package';
+      syncPackageDays();
+      daysInput.addEventListener('change', syncPackageDays);
+    }
+
     function selectTimeTab(el, mode) {
       document.querySelectorAll('.time-tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.time-content').forEach(t => t.classList.remove('active'));
