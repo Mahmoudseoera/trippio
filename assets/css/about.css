@@ -1380,46 +1380,7 @@
     }
 
     /* ---------- Card ---------- */
-
-    .tour-card {
-      --tilt: -3deg;
-      position: relative;
-      background: var(--white-color);
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-md);
-      padding-bottom: 1.4rem;
-      transform: rotate(var(--tilt)) translateY(30px);
-      opacity: 0;
-      filter: saturate(0.2);
-      transition: transform .45s cubic-bezier(.2, .7, .3, 1),
-        box-shadow .35s ease,
-        opacity .5s ease;
-      cursor: pointer;
-    }
-
-    .tour-card:nth-child(3n+1) {
-      --tilt: -3deg;
-    }
-
-    .tour-card:nth-child(3n+2) {
-      --tilt: 2deg;
-    }
-
-    .tour-card:nth-child(3n+3) {
-      --tilt: -1.5deg;
-    }
-
-    .tour-card.is-visible {
-      opacity: 1;
-      transform: rotate(var(--tilt)) translateY(0);
-      filter: saturate(1);
-    }
-
-    .tour-card:hover,
-    .tour-card:focus-within {
-      transform: rotate(0deg) translateY(-8px);
-      box-shadow: var(--shadow-lg);
-    }
+/* Legacy .tour-card override removed — unified .tour-card lives in global.css */
 
     /* Printer slot the photo "prints" out of */
     .printer {
@@ -2483,17 +2444,7 @@ svg:hover .text-content {
   position: relative;
   z-index: 1;
 }
-    /* =========================================================
-     FOOTER
-  ========================================================= */
-    .site-footer {
-      position: relative;
-      background: var(--gradient-main);
-      color: rgba(255, 255, 255, .72);
-      overflow: hidden;
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      margin-top: 60px;
-    }
+/* Old .site-footer override removed — unified footer styles live in global.css */
 
     .site-footer__shapes {
       position: absolute;

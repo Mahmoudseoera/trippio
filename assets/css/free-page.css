@@ -220,46 +220,7 @@
     }
 
     /* ---------- Card ---------- */
-
-    .tour-card {
-      --tilt: -3deg;
-      position: relative;
-      background: var(--white-color);
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-md);
-      padding-bottom: 1.4rem;
-      transform: rotate(var(--tilt)) translateY(30px);
-      opacity: 0;
-      filter: saturate(0.2);
-      transition: transform .45s cubic-bezier(.2, .7, .3, 1),
-        box-shadow .35s ease,
-        opacity .5s ease;
-      cursor: pointer;
-    }
-
-    .tour-card:nth-child(3n+1) {
-      --tilt: -3deg;
-    }
-
-    .tour-card:nth-child(3n+2) {
-      --tilt: 2deg;
-    }
-
-    .tour-card:nth-child(3n+3) {
-      --tilt: -1.5deg;
-    }
-
-    .tour-card.is-visible {
-      opacity: 1;
-      transform: rotate(var(--tilt)) translateY(0);
-      filter: saturate(1);
-    }
-
-    .tour-card:hover,
-    .tour-card:focus-within {
-      transform: rotate(0deg) translateY(-8px);
-      box-shadow: var(--shadow-lg);
-    }
+/* Legacy .tour-card override removed — unified .tour-card lives in global.css */
 
     /* Printer slot the photo "prints" out of */
     .printer {
@@ -799,8 +760,68 @@
     }
     .docs-sidenav a.is-active svg { stroke: var(--accent-color-dark); }
 
+    /* ---- All Free Pages block (below On This Page) ---- */
+    .docs-pages-nav {
+      margin-top: 1.35rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-gray-200);
+    }
+    .docs-pages-nav__title {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
+    }
+    .docs-pages-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .docs-pages-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border-left: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      transition: background .2s ease, color .2s ease, transform .15s ease;
+    }
+    .docs-pages-list a:hover {
+      background: var(--color-off-white);
+      color: var(--main-color);
+    }
+    .docs-pages-list a.is-current {
+      background: var(--main-color);
+      color: var(--white-color);
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(16, 45, 73, .16);
+    }
+    .docs-pages-list a.is-current:hover {
+      background: var(--main-color-dark);
+      color: var(--white-color);
+    }
+    .docs-page-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(232, 216, 182, .22);
+      color: var(--accent-color-light);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
     .docs-sidenav-cta {
-      margin-top: 1.2rem;
+      margin-top: 1.25rem;
       padding-top: 1.2rem;
       border-top: 1px solid var(--color-gray-200);
       text-align: center;
@@ -808,24 +829,37 @@
     .docs-sidenav-cta p {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin: 0 0 0.8rem;
+      margin: 0 0 0.85rem;
       line-height: 1.5;
     }
-    .docs-sidenav-cta a {
+    .docs-sidenav-cta a.docs-wa-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       width: 100%;
-      background-image: var(--gradient-main);
-      color: var(--white-color);
-      font-size: 0.82rem;
+      background: #25D366;
+      background-image: none;
+      color: #ffffff;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 0.7rem 1rem;
+      padding: 0.78rem 1rem;
       border-radius: 999px;
+      border-left: none;
       text-decoration: none;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, .28);
+      transition: background .2s ease, transform .18s ease, box-shadow .2s ease;
     }
-    .docs-sidenav-cta a svg { stroke: var(--white-color); width: 14px; height: 14px; }
+    .docs-sidenav-cta a.docs-wa-btn:hover {
+      background: #1EBE5D;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, .36);
+    }
+    .docs-sidenav-cta a.docs-wa-btn i {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
 
     /* ---- Content ---- */
     .docs-content { max-width: 800px; }
@@ -1005,7 +1039,9 @@
       .docs-sidenav ul { flex-direction: row; flex-wrap: wrap; gap: 6px; }
       .docs-sidenav a { border-left: none; border: 1px solid var(--color-gray-200); }
       .docs-sidenav a.is-active { border-color: var(--accent-color); }
-      .docs-sidenav-cta { display: none; }
+      .docs-pages-list a.is-current { border-color: var(--main-color); }
+      .docs-sidenav-cta { margin-top: 1rem; padding-top: 1rem; }
+      .docs-sidenav-cta a.docs-wa-btn { border: none; max-width: 280px; }
     }
     @media (max-width: 640px) {
       .docs-sidenav {

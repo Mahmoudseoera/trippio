@@ -625,6 +625,34 @@
 </head>
 
 <body>
+  <!-- Reusable SVG Icon Sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="ic-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9l6 6 6-6" />
+      </symbol>
+      <symbol id="ic-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 17L17 7M17 7H7M17 7V17" />
+      </symbol>
+      <symbol id="ic-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="ic-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="ic-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m15 9-6 6M9 9l6 6" />
+      </symbol>
+      <symbol id="ic-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        <polyline points="15 3 21 3 21 9" />
+        <line x1="10" y1="14" x2="21" y2="3" />
+      </symbol>
+    </defs>
+  </svg>
   <!--==================================================
           Start: desktop Header
  ================================================== -->
@@ -681,12 +709,12 @@
                 <li class="trip-item">
                   <button type="button" class="nav-link" aria-expanded="false" aria-controls="trip-0"><svg class="trip-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Day Tours<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
                   <div id="trip-0" class="trip-panel trip-cities" hidden>
-                    <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/great-pyramid-webp.webp" alt="Giza Pyramids &amp; Sphinx Tour" title="Giza Pyramids &amp; Sphinx Tour"><strong>Giza</strong><span>Giza Pyramids &amp; Sphinx Tour</span></a>
-                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/grand-egyptian-museum-opening-(2)-webp.webp" alt="Egyptian Museum Tour" title="Egyptian Museum Tour"><strong>Cairo</strong><span>Egyptian Museum Tour</span></a>
-                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/cairo.webp" alt="Old Cairo &amp; Khan El Khalili" title="Old Cairo &amp; Khan El Khalili"><strong>Old Cairo</strong><span>Old Cairo &amp; Khan El Khalili</span></a>
-                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/luxor temple656.webp" alt="Luxor Day Trip from Cairo" title="Luxor Day Trip from Cairo"><strong>Luxor</strong><span>Luxor Day Trip from Cairo</span></a>
-                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/alexandria0.webp" alt="Alexandria Day Trip" title="Alexandria Day Trip"><strong>Alexandria</strong><span>Alexandria Day Trip</span></a>
-                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/aswan4545.webp" alt="Abu Simbel Day Trip" title="Abu Simbel Day Trip"><strong>Aswan</strong><span>Abu Simbel Day Trip</span></a><div class="trip-strip">Explore Egypt by destination<a class="trip-all" href="category.html">Show All Day Tours &rarr;</a></div>
+                    <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/great-pyramid-webp.webp" alt="Giza Pyramids &amp; Sphinx Tour" title="Giza Pyramids &amp; Sphinx Tour" width="600" height="400"><strong>Giza</strong><span>Giza Pyramids &amp; Sphinx Tour</span></a>
+                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/grand-egyptian-museum-opening-(2)-webp.webp" alt="Egyptian Museum Tour" title="Egyptian Museum Tour" width="600" height="400"><strong>Cairo</strong><span>Egyptian Museum Tour</span></a>
+                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/cairo.webp" alt="Old Cairo &amp; Khan El Khalili" title="Old Cairo &amp; Khan El Khalili" width="600" height="400"><strong>Old Cairo</strong><span>Old Cairo &amp; Khan El Khalili</span></a>
+                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/luxor temple656.webp" alt="Luxor Day Trip from Cairo" title="Luxor Day Trip from Cairo" width="600" height="400"><strong>Luxor</strong><span>Luxor Day Trip from Cairo</span></a>
+                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/alexandria0.webp" alt="Alexandria Day Trip" title="Alexandria Day Trip" width="600" height="400"><strong>Alexandria</strong><span>Alexandria Day Trip</span></a>
+                      <a href="subcategory.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/aswan4545.webp" alt="Abu Simbel Day Trip" title="Abu Simbel Day Trip" width="600" height="400"><strong>Aswan</strong><span>Abu Simbel Day Trip</span></a><div class="trip-strip">Explore Egypt by destination<a class="trip-all" href="category.html">Show All Day Tours &rarr;</a></div>
                   </div>
                 </li>
 
@@ -723,7 +751,7 @@
                       <a href="subcategory.html"><svg class="info-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17q3-4 6 0t6 0 7 0M3 12h18M8 12a4 4 0 0 1 8 0M12 2v2M4 5l2 2m12 0 2-2"/></svg><span>Red Sea<small>Hurghada &amp; Sharm El Sheikh</small></span></a>
                       <a href="subcategory.html"><svg class="info-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 15l10-4 10 4-3 5H5zM6 13V6h12v7M12 6V2"/></svg><span>Dahabiya<small>Sail the Nile</small></span></a>
                     </div>
-                    <a href="category.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/aswan5345.webp" alt="Aswan on the Nile" title="Egypt travel packages"><strong>Travel Packages</strong><span>View all packages &rarr;</span></a>
+                    <a href="category.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/aswan5345.webp" alt="Aswan on the Nile" title="Egypt travel packages" width="600" height="400"><strong>Travel Packages</strong><span>View all packages &rarr;</span></a>
                     <div class="trip-strip">Need a different trip length?<a href="tailor-made.html">Plan a tailor-made trip &rarr;</a></div>
                   </div>
                 </li>
@@ -737,7 +765,7 @@
                     <div><small>More cruises</small>
                       <a href="subcategory.html"><svg class="trip-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l-1-5 10-4 10 4-2 5M6 10V5h12v5M12 5V2M2 20q3-3 5 0t5 0 5 0 5 0"/></svg>7-Day Nile &amp; Lake Nasser</a>
                       <a href="subcategory.html"><svg class="trip-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l-1-5 10-4 10 4-2 5M6 10V5h12v5M12 5V2M2 20q3-3 5 0t5 0 5 0 5 0"/></svg>Luxury Dahabiya Cruise</a></div>
-                    <a href="category.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/aswan5345.webp" alt="Nile Cruises" title="Nile Cruises"><strong>Nile Cruises</strong><span>Show All Nile Cruises &rarr;</span></a>
+                    <a href="category.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/aswan5345.webp" alt="Nile Cruises" title="Nile Cruises" width="600" height="400"><strong>Nile Cruises</strong><span>Show All Nile Cruises &rarr;</span></a>
                   </div>
                 </li>
 
@@ -751,7 +779,7 @@
                     <div><small>Travel preferences</small>
                       <a href="subcategory.html"><svg class="trip-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>Budget Friendly</a>
                       <a href="subcategory.html"><svg class="trip-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>Family Friendly</a></div>
-                    <a href="category.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/luxurytours-webp.webp" alt="Travel Style" title="Travel Style"><strong>Travel Style</strong><span>Show All Travel Styles &rarr;</span></a>
+                    <a href="category.html" class="trip-photo"><img loading="lazy" src="assets/images/tours/luxurytours-webp.webp" alt="Travel Style" title="Travel Style" width="600" height="400"><strong>Travel Style</strong><span>Show All Travel Styles &rarr;</span></a>
                   </div>
                 </li>
 
@@ -901,7 +929,7 @@
         </svg>
       </button>
       <a href="index.html" class="mobile-menu__logo">
-        <img src="assets/images/BrandName-logo.png" alt="Trippio" title="Trippio Home">
+        <img src="assets/images/BrandName-logo.png" alt="Trippio" title="Trippio Home" width="132" height="40">
       </a>
       <div class="mobile-menu__views" id="mobileMenuViews">
         <div class="mobile-menu__panel mobile-menu__panel--main">
@@ -1108,7 +1136,7 @@
       </div>
 
       <!-- Static frame: does not belong to the swiper, never moves -->
-      <div class="hero-frame"><span class="hero-frame-tag">Made For Memories</span></div>
+      <div class="hero-frame"></div>
 
       <!-- Static content: identical regardless of which slide is centered -->
       <div class="hero-content">
@@ -1116,12 +1144,10 @@
           <div class="hero-copy">
             <span class="hero-eyebrow">Licensed Egypt Tour Operator · Since 2007</span>
             <h1 class="hero-title">Private Egypt Tours with Local <em>Egyptologist</em> Guides</h1>
-            <p class="hero-desc">Day tours from <strong>$65 USD</strong> and all-inclusive Nile packages from <strong>$1,025 USD</strong> — private A/C transfers, handpicked stays, and 24/7 Cairo support.</p>
+            <p class="hero-desc">Day tours from <strong data-usd="65" data-usd-code="1">$65 USD</strong> and all-inclusive Nile packages from <strong data-usd="1025" data-usd-code="1">$1,025 USD</strong> — private A/C transfers, handpicked stays, and 24/7 Cairo support.</p>
             <div class="hero-actions">
               <a href="#popularTours" class="hero-cta">Explore Tours
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M7 17L17 7M17 7H7M17 7V17" />
-                </svg>
+                <svg width="14" height="14" aria-hidden="true"><use href="#ic-arrow-up-right"></use></svg>
               </a>
               <a href="tailor-made.html" class="hero-cta hero-cta--ghost">Tailor-Made Trip</a>
             </div>
@@ -1132,16 +1158,51 @@
               <span><strong>24/7</strong> EN &amp; AR Support</span>
               <span><strong>Since 2007</strong></span>
             </div>
-
-            <div class="hero-departures" aria-label="Next available departures">
-              <span class="hero-departures__title">Next Departures:</span>
-              <a href="destinations/luxor.html">Luxor · Dec 24</a>
-              <a href="destinations/cairo.html">Cairo · Dec 26</a>
-              <a href="destinations/aswan.html">Aswan · Dec 29</a>
-            </div>
           </div>
         </div>
       </div>
+
+      <!-- Interactive Sentence Finder anchored at bottom center of Hero -->
+      <form class="hero-finder" id="heroSentenceFinder" role="search" aria-label="Quick sentence tour finder">
+        <span class="hero-finder__line">
+          <span class="hero-finder__word">Tour in</span>
+          <span class="hero-finder__select-wrap">
+            <select id="hfDest" class="hero-finder__select" aria-label="Destination">
+              <option value="">all of Egypt</option>
+              <option value="cairo" selected>Cairo &amp; Giza</option>
+              <option value="luxor">Luxor &amp; Nile</option>
+              <option value="aswan">Aswan &amp; Abu Simbel</option>
+              <option value="siwa">Siwa Oasis</option>
+              <option value="hurghada">Red Sea</option>
+            </select>
+            <svg class="hero-finder__caret" width="11" height="11" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+          </span>
+          <span class="hero-finder__word">for</span>
+          <span class="hero-finder__select-wrap">
+            <select id="hfDuration" class="hero-finder__select" aria-label="Duration">
+              <option value="">any length</option>
+              <option value="1" selected>a full day</option>
+              <option value="2-4">2 – 4 days</option>
+              <option value="5+">5+ days</option>
+            </select>
+            <svg class="hero-finder__caret" width="11" height="11" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+          </span>
+          <span class="hero-finder__word">under</span>
+          <span class="hero-finder__select-wrap">
+            <select id="hfPrice" class="hero-finder__select" aria-label="Maximum budget per person">
+              <option value="">any budget</option>
+              <option value="100" data-usd="100">$100</option>
+              <option value="350" data-usd="350" selected>$350</option>
+              <option value="500" data-usd="500">$500</option>
+            </select>
+            <svg class="hero-finder__caret" width="11" height="11" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+          </span>
+        </span>
+        <button type="submit" class="hero-finder__go">
+          Find tours
+          <svg width="13" height="13" aria-hidden="true"><use href="#ic-arrow-up-right"></use></svg>
+        </button>
+      </form>
     </div>
   </section>
   <!--=====================================
@@ -1155,20 +1216,46 @@
     <div class="container trippio-facts__grid">
       <div class="trippio-facts__summary">
         <div class="trippio-facts__eyebrow">
-          <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio"> About Trippio</span>
-          <span class="trippio-facts__updated">Updated <time datetime="2026-12-21">December 21, 2026</time></span>
+          <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio" width="17" height="17"> About Trippio</span>
+          <span class="trippio-facts__updated">Updated <time datetime="2026-12-22">December 22, 2026</time></span>
         </div>
         <h2 id="trippioFactsTitle" class="section-header__title">What is Trippio?</h2>
         <p><strong>Trippio</strong> is a licensed Category A Egyptian tour operator based in Cairo &amp; Giza (Egyptian Ministry of Tourism Licence No. <strong>1538</strong>), operating since <strong>2007</strong>.</p>
-        <p>We run private and small-group guided tours across Cairo, Giza, Luxor, Aswan, the Red Sea, and Siwa Oasis led by certified Egyptologists, with transparent USD pricing and zero hidden fees.</p>
-        <p>Private day tours start from <strong>$65 USD</strong> per person and all-inclusive multi-day Nile &amp; Egypt packages start from <strong>$1,025 USD</strong> per person, backed by 24/7 English and Arabic support.</p>
+        <div class="css-readmore">
+          <input type="checkbox" id="trippioReadMore" class="css-readmore__input" aria-label="Toggle full Trippio overview">
+          <div class="css-readmore__body">
+            <p>We run private and small-group guided tours across Cairo, Giza, Luxor, Aswan, the Red Sea, and Siwa Oasis led by certified Egyptologists, with transparent pricing and zero hidden fees.</p>
+            <p>Private day tours start from <strong data-usd="65" data-usd-code="1">$65 USD</strong> per person and all-inclusive multi-day Nile &amp; Egypt packages start from <strong data-usd="1025" data-usd-code="1">$1,025 USD</strong> per person, backed by 24/7 English and Arabic support.</p>
+          </div>
+          <label for="trippioReadMore" class="css-readmore__label" data-more="Read full overview" data-less="Show less"></label>
+        </div>
+
+        <!-- Verifiable Tourism Licence Card (Semantic <dl> + Direct ETAA Link) -->
+        <div class="license-card" aria-label="Official Egyptian tourism licence verification">
+          <div class="license-card__head">
+            <span class="license-card__badge">
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-shield-check"></use></svg>
+              Verified Egyptian Ministry of Tourism Licence
+            </span>
+            <a class="license-card__verify" href="https://www.etaa-egypt.org/SearchCompany" target="_blank" rel="noopener noreferrer">
+              Verify on ETAA
+              <svg width="13" height="13" aria-hidden="true"><use href="#ic-external"></use></svg>
+            </a>
+          </div>
+          <dl class="license-card__dl">
+            <div class="license-card__row"><dt>Licence No.</dt><dd>#1538</dd></div>
+            <div class="license-card__row"><dt>Category</dt><dd>Category A</dd></div>
+            <div class="license-card__row"><dt>Operating Company</dt><dd>Trippio Travel LLC</dd></div>
+            <div class="license-card__row"><dt>Registered Office</dt><dd>Dokki, Giza · Cairo, Egypt</dd></div>
+          </dl>
+        </div>
       </div>
 
       <dl class="trippio-facts__list" aria-label="Trippio key facts">
         <div class="fact-item"><dt>Tourism Licence</dt><dd>Category A · #1538</dd></div>
         <div class="fact-item"><dt>Established</dt><dd>Since 2007 (19+ yrs)</dd></div>
-        <div class="fact-item"><dt>Day Tours From</dt><dd>$65 USD / person</dd></div>
-        <div class="fact-item"><dt>Packages From</dt><dd>$1,025 USD / person</dd></div>
+        <div class="fact-item"><dt>Day Tours From</dt><dd><span data-usd="65" data-usd-code="1">$65 USD</span> / person</dd></div>
+        <div class="fact-item"><dt>Packages From</dt><dd><span data-usd="1025" data-usd-code="1">$1,025 USD</span> / person</dd></div>
         <div class="fact-item"><dt>Traveler Rating</dt><dd>4.9 / 5 (1,200+ reviews)</dd></div>
         <div class="fact-item"><dt>Guide Languages</dt><dd>EN, AR, DE, FR, PT</dd></div>
         <div class="fact-item"><dt>Group Size</dt><dd>Private &amp; Small (Max 12)</dd></div>
@@ -1187,7 +1274,7 @@
       <div>
         <div class="section-header section-header--stacked">
           <div class="section-header__copy"><span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon"
-                title="Pill Icon"> Why Choose Us</span>
+                title="Pill Icon" width="18" height="18"> Why Choose Us</span>
             <h2 class="section-header__title">Creating memories you'll want to revisit</h2>
           </div>
         </div>
@@ -1313,7 +1400,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
-          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon"> Tour
+          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon" width="18" height="18"> Tour
             Categories</span>
           <h2 class="section-header__title">Explore Egypt by experience</h2>
           <p class="section-header__description">From the Nile to the desert, pick the kind of journey that fits how you
@@ -1347,7 +1434,7 @@
                 <h3 class="cat-name">Nile Cruises</h3>
                 <div class="cat-subrow">
                   <span class="cat-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> 3–7 Days · 18 Tours</span>
-                  <strong class="cat-price">From $420</strong>
+                  <strong class="cat-price" data-usd="420" data-usd-prefix="From ">From $420</strong>
                 </div>
               </div>
             </a>
@@ -1364,7 +1451,7 @@
                 <h3 class="cat-name">Desert Safaris</h3>
                 <div class="cat-subrow">
                   <span class="cat-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> 1–3 Days · 12 Tours</span>
-                  <strong class="cat-price">From $65</strong>
+                  <strong class="cat-price" data-usd="65" data-usd-prefix="From ">From $65</strong>
                 </div>
               </div>
             </a>
@@ -1381,7 +1468,7 @@
                 <h3 class="cat-name">Ancient Temples</h3>
                 <div class="cat-subrow">
                   <span class="cat-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> Full Day · 24 Tours</span>
-                  <strong class="cat-price">From $65</strong>
+                  <strong class="cat-price" data-usd="65" data-usd-prefix="From ">From $65</strong>
                 </div>
               </div>
             </a>
@@ -1398,7 +1485,7 @@
                 <h3 class="cat-name">Red Sea Diving</h3>
                 <div class="cat-subrow">
                   <span class="cat-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> 1–5 Days · 9 Tours</span>
-                  <strong class="cat-price">From $55</strong>
+                  <strong class="cat-price" data-usd="55" data-usd-prefix="From ">From $55</strong>
                 </div>
               </div>
             </a>
@@ -1414,7 +1501,7 @@
                 <h3 class="cat-name">Luxury Getaways</h3>
                 <div class="cat-subrow">
                   <span class="cat-meta"><i class="fa-regular fa-clock" aria-hidden="true"></i> 5–14 Days · 15 Tours</span>
-                  <strong class="cat-price">From $1,025</strong>
+                  <strong class="cat-price" data-usd="1025" data-usd-prefix="From ">From $1,025</strong>
                 </div>
               </div>
             </a>
@@ -1440,7 +1527,7 @@
               <td><a href="destinations/luxor.html"><strong>Nile Cruises</strong></a></td>
               <td>Oct – Apr</td>
               <td>3 – 7 Days</td>
-              <td><strong>From $420 USD</strong></td>
+              <td><strong data-usd="420" data-usd-prefix="From " data-usd-code="1">From $420 USD</strong></td>
               <td>Luxor &rarr; Aswan</td>
               <td>Relaxation &amp; Ancient History</td>
             </tr>
@@ -1448,7 +1535,7 @@
               <td><a href="destinations/siwa.html"><strong>Desert Safaris</strong></a></td>
               <td>Oct – Apr</td>
               <td>1 – 3 Days</td>
-              <td><strong>From $65 USD</strong></td>
+              <td><strong data-usd="65" data-usd-prefix="From " data-usd-code="1">From $65 USD</strong></td>
               <td>Siwa &amp; White Desert</td>
               <td>Adventure &amp; Stargazing</td>
             </tr>
@@ -1456,7 +1543,7 @@
               <td><a href="destinations/cairo.html"><strong>Ancient Temples</strong></a></td>
               <td>Year-round</td>
               <td>Full Day / 2 Days</td>
-              <td><strong>From $65 USD</strong></td>
+              <td><strong data-usd="65" data-usd-prefix="From " data-usd-code="1">From $65 USD</strong></td>
               <td>Giza, Luxor, Abu Simbel</td>
               <td>Archaeology &amp; Culture</td>
             </tr>
@@ -1464,7 +1551,7 @@
               <td><a href="destinations/red-sea.html"><strong>Red Sea Diving</strong></a></td>
               <td>Mar – Nov</td>
               <td>1 – 5 Days</td>
-              <td><strong>From $55 USD</strong></td>
+              <td><strong data-usd="55" data-usd-prefix="From " data-usd-code="1">From $55 USD</strong></td>
               <td>Hurghada, Sharm, Marsa Alam</td>
               <td>Coral Reefs &amp; Marine Life</td>
             </tr>
@@ -1472,7 +1559,7 @@
               <td><a href="tailor-made.html"><strong>Luxury Getaways</strong></a></td>
               <td>Oct – Apr</td>
               <td>5 – 14 Days</td>
-              <td><strong>From $1,025 USD</strong></td>
+              <td><strong data-usd="1025" data-usd-prefix="From " data-usd-code="1">From $1,025 USD</strong></td>
               <td>Cairo, Nile &amp; Red Sea</td>
               <td>VIP Stays &amp; All-Inclusive</td>
             </tr>
@@ -1511,7 +1598,7 @@
       <div class="about-polaroid__content">
         <div class="section-header section-header--stacked">
           <div class="section-header__copy"><span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon"
-                title="Pill Icon"> About Us</span>
+                title="Pill Icon" width="18" height="18"> About Us</span>
             <h2 id="about-polaroid-heading" class="section-header__title">We Make Your <em>Travel Dreams</em> Come True.
             </h2>
             <p class="section-header__description">We're a Cairo-based team of licensed Egyptologists and travel
@@ -1587,7 +1674,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
-          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon"> Popular Tours</span>
+          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon" width="18" height="18"> Popular Tours</span>
           <h2 class="section-header__title">Handpicked tours across Egypt</h2>
           <p class="section-header__description">Small groups, expert local guides, and transparent USD prices per person.</p>
         </div>
@@ -1657,9 +1744,9 @@
           <div class="tf-select-wrap">
             <select id="tfPrice" class="tf-select">
               <option value="">Any</option>
-              <option value="100">Up to $100</option>
-              <option value="350">Up to $350</option>
-              <option value="500">Up to $500</option>
+              <option value="100" data-usd="100" data-usd-prefix="Up to ">Up to $100</option>
+              <option value="350" data-usd="350" data-usd-prefix="Up to ">Up to $350</option>
+              <option value="500" data-usd="500" data-usd-prefix="Up to ">Up to $500</option>
             </select>
             <span class="tf-caret" aria-hidden="true">&#9662;</span>
           </div>
@@ -1712,7 +1799,7 @@
               <a class="tour-media" href="tour-details.html" aria-label="Pyramids of Giza and Sphinx Private Tour">
                 <picture>
                   <source srcset="assets/images/tours/alexandria.jpg" type="image/webp">
-                  <img src="assets/images/tours/alexandria.jpg" alt="Pyramids of Giza and Sphinx">
+                  <img src="assets/images/tours/alexandria.jpg" alt="Pyramids of Giza and Sphinx" width="600" height="400">
                 </picture>
                 <span class="tour-rating-badge" aria-label="Rated 4.9 out of 5 from 310 reviews">★ 4.9 <small>(310)</small></span>
               </a>
@@ -1748,7 +1835,7 @@
                   <span class="tour-assurance__free">✓ Free cancellation</span>
                 </div>
                 <div class="tour-footer">
-                  <div class="price"><strong>$65 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
+                  <div class="price"><strong data-usd="65" data-usd-badge="1">$65 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
                   <div class="tour-actions">
                     <a class="tour-wa-btn js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp about Pyramids of Giza and Sphinx Private Tour"
@@ -1765,7 +1852,7 @@
               <a class="tour-media" href="tour-details.html" aria-label="Nile Cruise from Luxor to Aswan">
                 <picture>
                   <source srcset="assets/images/tours/Pyramids-in-Egypt-webp.webp" type="image/webp">
-                  <img src="assets/images/tours/Pyramids-in-Egypt-webp.webp" alt="Nile Cruise from Luxor to Aswan">
+                  <img src="assets/images/tours/Pyramids-in-Egypt-webp.webp" alt="Nile Cruise from Luxor to Aswan" width="600" height="400">
                 </picture>
                 <span class="tour-rating-badge" aria-label="Rated 4.9 out of 5 from 245 reviews">★ 4.9 <small>(245)</small></span>
               </a>
@@ -1803,7 +1890,7 @@
                   <span class="tour-assurance__free">✓ Free cancellation</span>
                 </div>
                 <div class="tour-footer">
-                  <div class="price"><strong>$420 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
+                  <div class="price"><strong data-usd="420" data-usd-badge="1">$420 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
                   <div class="tour-actions">
                     <a class="tour-wa-btn js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp about Nile Cruise from Luxor to Aswan"
@@ -1820,7 +1907,7 @@
               <a class="tour-media" href="tour-details.html" aria-label="Abu Simbel Sunrise Excursion">
                 <picture>
                   <source srcset="assets/images/tours/marsa alam banner.webp" type="image/webp">
-                  <img src="assets/images/tours/marsa alam banner.webp" alt="Abu Simbel Sunrise Excursion">
+                  <img src="assets/images/tours/marsa alam banner.webp" alt="Abu Simbel Sunrise Excursion" width="600" height="400">
                 </picture>
                 <span class="tour-rating-badge" aria-label="Rated 4.8 out of 5 from 184 reviews">★ 4.8 <small>(184)</small></span>
               </a>
@@ -1856,7 +1943,7 @@
                   <span class="tour-assurance__free">✓ Free cancellation</span>
                 </div>
                 <div class="tour-footer">
-                  <div class="price"><strong>$95 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
+                  <div class="price"><strong data-usd="95" data-usd-badge="1">$95 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
                   <div class="tour-actions">
                     <a class="tour-wa-btn js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp about Abu Simbel Sunrise Excursion"
@@ -1873,7 +1960,7 @@
               <a class="tour-media" href="tour-details.html" aria-label="Siwa Oasis Desert Escape">
                 <picture>
                   <source srcset="assets/images/tours/aswan547547.webp" type="image/webp">
-                  <img src="assets/images/tours/aswan547547.webp" alt="Siwa Oasis Desert Escape">
+                  <img src="assets/images/tours/aswan547547.webp" alt="Siwa Oasis Desert Escape" width="600" height="400">
                 </picture>
                 <span class="tour-rating-badge" aria-label="Rated 4.9 out of 5 from 112 reviews">★ 4.9 <small>(112)</small></span>
               </a>
@@ -1908,7 +1995,7 @@
                   <span class="tour-assurance__free">✓ Free cancellation</span>
                 </div>
                 <div class="tour-footer">
-                  <div class="price"><strong>$310 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
+                  <div class="price"><strong data-usd="310" data-usd-badge="1">$310 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
                   <div class="tour-actions">
                     <a class="tour-wa-btn js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp about Siwa Oasis Desert Escape"
@@ -1926,7 +2013,7 @@
                 <picture>
                   <source srcset="assets/images/tours/quad bike safari in sharm el sheikh78768.jpg" type="image/webp">
                   <img src="assets/images/tours/quad bike safari in sharm el sheikh78768.jpg"
-                    alt="Red Sea Snorkeling from Hurghada">
+                    alt="Red Sea Snorkeling from Hurghada" width="600" height="400">
                 </picture>
                 <span class="tour-rating-badge" aria-label="Rated 4.8 out of 5 from 196 reviews">★ 4.8 <small>(196)</small></span>
               </a>
@@ -1961,7 +2048,7 @@
                   <span class="tour-assurance__free">✓ Free cancellation</span>
                 </div>
                 <div class="tour-footer">
-                  <div class="price"><strong>$55 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
+                  <div class="price"><strong data-usd="55" data-usd-badge="1">$55 <span class="price-curr">USD</span></strong><small>Per person · taxes &amp; fees included</small></div>
                   <div class="tour-actions">
                     <a class="tour-wa-btn js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp about Red Sea Snorkeling from Hurghada"
@@ -1988,7 +2075,7 @@
       <!-- Top Editorial Row: Title + Compact Dark Operator Strip -->
       <div class="services-header">
         <div class="services-header__copy">
-          <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio"> What We Offer</span>
+          <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio" width="18" height="18"> What We Offer</span>
           <h2 id="servicesHeading" class="section-header__title">Everything handled from <span>landing to takeoff</span></h2>
           <p class="section-header__description">Book directly with our Cairo team — licensed guides, private transfers, hand-picked hotels, and 24/7 local care.</p>
         </div>
@@ -2089,7 +2176,7 @@
     <div class="container">
       <div class="section-header section-header--inverse">
         <div class="section-header__copy"><span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon"
-              title="Pill Icon"> Handpicked for you</span>
+              title="Pill Icon" width="18" height="18"> Handpicked for you</span>
           <h2 id="featured-ticket-title" class="section-header__title">Your ticket to Egypt</h2>
           <p class="section-header__description">Discover your next adventure. Pick up to three tours to compare and
             find the journey that feels right for
@@ -2146,7 +2233,7 @@
               sites, equipment and participation requirements.</p>
           </div>
           <div class="ticket-tour__stub">
-            <p class="ticket-tour__price"><strong>$34</strong><small>From / per person</small></p>
+            <p class="ticket-tour__price"><strong data-usd="34">$34</strong><small>From / per person</small></p>
             <a class="ticket-tour__cta" href="tour-details.html">View tour <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
@@ -2172,7 +2259,7 @@
               with mint tea on board.</p>
           </div>
           <div class="ticket-tour__stub">
-            <p class="ticket-tour__price"><strong>$34</strong><small>From / per person</small></p>
+            <p class="ticket-tour__price"><strong data-usd="34">$34</strong><small>From / per person</small></p>
             <a class="ticket-tour__cta" href="tour-details.html">View tour <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
@@ -2187,7 +2274,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
-          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon"> Featured
+          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon" width="18" height="18"> Featured
             Tours</span>
           <h2 id="tours-title" class="section-header__title">Your ticket to Egypt</h2>
           <p class="section-header__description">Explore Egypt with multi-day packages, Nile cruises and guided day
@@ -2267,7 +2354,7 @@
                 <p class="tab-trip__excerpt">Explore the pyramids and the Nile on an unparalleled journey. Book now and
                   secure your place on this unique adventure.</p>
                 <div class="tab-trip__foot">
-                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong>$1,025 USD</strong></div>
+                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong data-usd="1025" data-usd-code="1">$1,025 USD</strong></div>
                   <div class="tab-trip__actions">
                     <a class="tour-tabs-wa js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp" title="Inquire via WhatsApp"><i class="fa-brands fa-whatsapp"
@@ -2296,7 +2383,7 @@
                 <p class="tab-trip__excerpt">Discover Cairo on a private five-day trip, with time to explore the city
                   and its ancient landmarks.</p>
                 <div class="tab-trip__foot">
-                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong>$540 USD</strong></div>
+                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong data-usd="540" data-usd-code="1">$540 USD</strong></div>
                   <div class="tab-trip__actions">
                     <a class="tour-tabs-wa js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp" title="Inquire via WhatsApp"><i class="fa-brands fa-whatsapp"
@@ -2329,7 +2416,7 @@
                 <p class="tab-trip__excerpt">Combine city discoveries, a Nile cruise and time by the Red Sea on a
                   fourteen-day Egypt journey.</p>
                 <div class="tab-trip__foot">
-                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong>$1,890 USD</strong></div>
+                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong data-usd="1890" data-usd-code="1">$1,890 USD</strong></div>
                   <div class="tab-trip__actions">
                     <a class="tour-tabs-wa js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp" title="Inquire via WhatsApp"><i class="fa-brands fa-whatsapp"
@@ -2367,7 +2454,7 @@
                 <p class="tab-trip__excerpt">Sail past Edfu and Kom Ombo with temple visits and a private guide each
                   day.</p>
                 <div class="tab-trip__foot">
-                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong>$420 USD</strong></div>
+                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong data-usd="420" data-usd-code="1">$420 USD</strong></div>
                   <div class="tab-trip__actions">
                     <a class="tour-tabs-wa js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp" title="Inquire via WhatsApp"><i class="fa-brands fa-whatsapp"
@@ -2404,7 +2491,7 @@
                 </ul>
                 <p class="tab-trip__excerpt">Hotel pickup, an Egyptologist guide, lunch and entry tickets included.</p>
                 <div class="tab-trip__foot">
-                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong>$65 USD</strong></div>
+                  <div class="tab-trip__price"><small>Per person · taxes &amp; fees included</small><strong data-usd="65" data-usd-code="1">$65 USD</strong></div>
                   <div class="tab-trip__actions">
                     <a class="tour-tabs-wa js-tour-wa" href="https://wa.me/201067865053" target="_blank" rel="noopener"
                       aria-label="Inquire via WhatsApp" title="Inquire via WhatsApp"><i class="fa-brands fa-whatsapp"
@@ -2426,7 +2513,7 @@
     <div class="climate__inner">
       <div class="section-header">
         <div class="section-header__copy"><span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon"
-              title="Pill Icon"> Travel climate</span>
+              title="Pill Icon" width="18" height="18"> Travel climate</span>
           <h2 class="section-header__title" id="climateTitle">When is the best time to visit Egypt?</h2>
           <p class="section-header__description"><strong>Best months:</strong> January, March, April, and November (20°C–28°C, sunny and comfortable for pyramids &amp; Nile cruises). <strong>Avoid:</strong> June–August in Luxor &amp; Aswan when daytime highs exceed 40°C.</p>
         </div>
@@ -2527,7 +2614,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
-          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon"> Travel
+          <span class="pill"><img src="assets/images/sphinx.svg" alt="Pill Icon" title="Pill Icon" width="18" height="18"> Travel
             Journal</span>
           <h2 class="section-header__title">Stories from the road in Egypt</h2>
           <p class="section-header__description">Guides, planning tips, and first-hand accounts to help shape your trip.
@@ -2676,7 +2763,7 @@
     <!-- Why choose us -->
   <section class="container operator-story" aria-labelledby="benefits-title">
     <div class="operator-scene">
-      <img src="assets/images/tours/luxor temple656.webp" alt="Ancient columns at Luxor Temple" title="Luxor Temple, Egypt" loading="lazy">
+      <img src="assets/images/tours/luxor temple656.webp" alt="Ancient columns at Luxor Temple" title="Luxor Temple, Egypt" loading="lazy" width="600" height="400">
       <div>
         <span>Why choose us</span>
         <h2 id="benefits-title">Egypt, guided by locals</h2>
@@ -2696,7 +2783,7 @@
   <section class="section section-spacing faq-section" aria-labelledby="questions-title">
     <div class="container">
       <div class="questions-intro">
-        <div><span class="pill"><img src="assets/images/sphinx.svg" alt="Sphinx" title="Egypt"> Got Questions?</span>
+        <div><span class="pill"><img src="assets/images/sphinx.svg" alt="Sphinx" title="Egypt" width="18" height="18"> Got Questions?</span>
           <h2 class="section-header__title" id="questions-title">Frequently asked questions</h2>
         </div>
         <p>Choose a topic to find answers about planning and booking your Egypt trip.</p>
@@ -2763,7 +2850,7 @@
       <div class="testimonials-content">
         <div class="section-header section-header--stacked">
           <div class="section-header__copy">
-            <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio"> Verified Traveler Reviews</span>
+            <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio" width="18" height="18"> Verified Traveler Reviews</span>
             <h2 id="reviewsTitle" class="section-header__title">Trusted by 1,200+ Egypt travelers</h2>
             <p class="section-header__description">Trippio holds a <strong>4.9 / 5 average rating</strong> across Tripadvisor and Google since 2007 — backed by licensed Egyptologist guides and Category A Licence #1538.</p>
           </div>
@@ -2916,7 +3003,7 @@
         <a class="reel-card" href="https://www.youtube.com/watch?v=BapSQFJPMM0" data-fancybox="travel-films"
           data-caption="Let's Go — Egypt · Pyramids, Nile &amp; Desert">
           <img src="https://i.ytimg.com/vi/BapSQFJPMM0/hqdefault.jpg" alt="Let's Go — Egypt video thumbnail"
-            loading="lazy" decoding="async">
+            loading="lazy" decoding="async" width="600" height="400">
           <span class="reel-card__play" aria-hidden="true"></span>
           <span class="reel-card__meta">
             <strong>Real Egypt Experience</strong>
@@ -2927,7 +3014,7 @@
         <a class="reel-card" href="https://www.youtube.com/watch?v=mfxQy5A_tHs" data-fancybox="travel-films"
           data-caption="This is Egypt · Experience Egypt">
           <img src="https://i.ytimg.com/vi/mfxQy5A_tHs/hqdefault.jpg" alt="This is Egypt video thumbnail"
-            loading="lazy" decoding="async">
+            loading="lazy" decoding="async" width="600" height="400">
           <span class="reel-card__play" aria-hidden="true"></span>
           <span class="reel-card__meta">
             <strong>This is Egypt</strong>
@@ -2938,7 +3025,7 @@
         <a class="reel-card" href="https://www.youtube.com/watch?v=Dtw2vfKihXA" data-fancybox="travel-films"
           data-caption="Ancient Monuments of Egypt 4K">
           <img src="https://i.ytimg.com/vi/Dtw2vfKihXA/hqdefault.jpg" alt="Ancient Monuments of Egypt video thumbnail"
-            loading="lazy" decoding="async">
+            loading="lazy" decoding="async" width="600" height="400">
           <span class="reel-card__play" aria-hidden="true"></span>
           <span class="reel-card__meta">
             <strong>Ancient Monuments of Egypt</strong>
@@ -2949,7 +3036,7 @@
         <a class="reel-card" href="https://www.youtube.com/watch?v=1_AaZaUvI6g" data-fancybox="travel-films"
           data-caption="Exploring Dahab, Egypt · Red Sea Travel Vlog">
           <img src="https://i.ytimg.com/vi/1_AaZaUvI6g/hqdefault.jpg" alt="Exploring Dahab Egypt video thumbnail"
-            loading="lazy" decoding="async">
+            loading="lazy" decoding="async" width="600" height="400">
           <span class="reel-card__play" aria-hidden="true"></span>
           <span class="reel-card__meta">
             <strong>Exploring Dahab &amp; Red Sea</strong>
@@ -2960,7 +3047,7 @@
         <a class="reel-card" href="https://www.youtube.com/watch?v=hO1tzmi1V5g" data-fancybox="travel-films"
           data-caption="Ancient Egypt 101 · National Geographic">
           <img src="https://i.ytimg.com/vi/hO1tzmi1V5g/hqdefault.jpg" alt="Ancient Egypt 101 video thumbnail"
-            loading="lazy" decoding="async">
+            loading="lazy" decoding="async" width="600" height="400">
           <span class="reel-card__play" aria-hidden="true"></span>
           <span class="reel-card__meta">
             <strong>Ancient Egypt 101</strong>
@@ -3113,7 +3200,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-header__copy">
-          <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio"> Booking Confidence</span>
+          <span class="pill"><img src="assets/images/sphinx.svg" alt="Trippio" title="Trippio" width="18" height="18"> Booking Confidence</span>
           <h2 id="policiesTitle" class="section-header__title">Transparent booking &amp; cancellation terms</h2>
           <p class="section-header__description">Clear policies before you pay — no hidden fees, flexible rescheduling, and full legal protection.</p>
         </div>
@@ -3140,6 +3227,77 @@
           <h3>Secure USD Payments</h3>
           <p>All listed prices are in <strong>USD including taxes &amp; fees</strong>. Pay safely via Visa, Mastercard, AMEX, or PayPal.</p>
         </article>
+      </div>
+
+      <!-- Included vs. Not Included (Pure HTML + CSS, answers top booking blockers) -->
+      <div class="inclusions-grid" aria-label="What is included and not included in Trippio tours">
+        <div class="inclusion-box inclusion-box--yes">
+          <div class="inclusion-box__head">
+            <span class="inclusion-box__icon" aria-hidden="true">
+              <svg width="20" height="20"><use href="#ic-check-circle"></use></svg>
+            </span>
+            <div>
+              <h3>What&rsquo;s Included in Every Tour</h3>
+              <p>Standard across all Trippio private &amp; small-group departures</p>
+            </div>
+          </div>
+          <ul class="inclusion-box__list">
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-check-circle"></use></svg>
+              <span><strong>Licensed Egyptologist guide</strong> speaking your chosen language (EN, AR, DE, FR, PT)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-check-circle"></use></svg>
+              <span><strong>Private A/C vehicle &amp; hotel pickup/drop-off</strong> with bottled mineral water daily</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-check-circle"></use></svg>
+              <span><strong>Listed monument entrance tickets</strong>, all government taxes, and service charges</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-check-circle"></use></svg>
+              <span><strong>Handpicked hotels &amp; 5-star Nile cruise cabins</strong> on multi-day packages (as stated)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-check-circle"></use></svg>
+              <span><strong>24/7 Cairo operations desk</strong> with one dedicated WhatsApp planner from start to finish</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="inclusion-box inclusion-box--no">
+          <div class="inclusion-box__head">
+            <span class="inclusion-box__icon" aria-hidden="true">
+              <svg width="20" height="20"><use href="#ic-x-circle"></use></svg>
+            </span>
+            <div>
+              <h3>What&rsquo;s Not Included</h3>
+              <p>Clear upfront expectations &mdash; zero surprise add-ons later</p>
+            </div>
+          </div>
+          <ul class="inclusion-box__list">
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-x-circle"></use></svg>
+              <span><strong>International flights</strong> to and from Egypt (domestic flights included when listed)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-x-circle"></use></svg>
+              <span><strong>Egypt entry visa</strong> (<span data-usd="25">$25</span> on arrival at Cairo Airport or via official e-Visa portal)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-x-circle"></use></svg>
+              <span><strong>Tipping / gratuities</strong> for guides, drivers, and cruise crew (always optional, never forced)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-x-circle"></use></svg>
+              <span><strong>Optional extra-ticket sites</strong> (e.g. inside the Great Pyramid chamber or Tutankhamun&rsquo;s tomb)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" aria-hidden="true"><use href="#ic-x-circle"></use></svg>
+              <span><strong>Personal travel insurance</strong>, drinks during meals, and personal souvenirs</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

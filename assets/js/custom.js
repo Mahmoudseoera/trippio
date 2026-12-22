@@ -111,11 +111,18 @@ if (typeof flatpickr === "function") {
       });
 
       document.querySelectorAll('.mobile-menu__dropdown-menu [data-value]').forEach(option => {
-        option.addEventListener('click', () => {
+        option.addEventListener('click', (e) => {
           const dropdown = option.closest('.mobile-menu__dropdown');
           const toggle = dropdown?.querySelector('.mobile-menu__dropdown-toggle');
           const currentValue = toggle?.querySelector('.mobile-menu__current-value');
+          const menuId = toggle?.getAttribute('aria-controls');
+          if (menuId === 'mobileCurrencyMenu' || menuId === 'mobileLanguageMenu') {
+            e.preventDefault();
+          }
           if (currentValue) currentValue.textContent = option.dataset.value;
+          if (menuId === 'mobileCurrencyMenu' && typeof window.trippioSetCurrency === 'function') {
+            window.trippioSetCurrency(option.dataset.value);
+          }
           closeMobileDropdowns();
         });
       });
@@ -458,15 +465,70 @@ if (tripItems.length) {
   });
 }
 
-/* Combined Language & Currency click-menu switcher */
+/* Combined Language & Currency click-menu switcher + real data-usd currency converter */
 (() => {
+  const RATES = {
+    USD: { symbol: '$', rate: 1 },
+    EUR: { symbol: '€', rate: 0.92 },
+    GBP: { symbol: '£', rate: 0.79 },
+    CAD: { symbol: 'CA$', rate: 1.38 },
+    AUD: { symbol: 'A$', rate: 1.54 },
+    EGP: { symbol: 'E£', rate: 49.5 }
+  };
+  const STORAGE_KEY = 'trippio_currency';
+
   const switcher = document.getElementById('localeSwitcher');
   const btn = document.getElementById('localeSwitcherBtn');
   const menu = document.getElementById('localeMenu');
-  if (!switcher || !btn || !menu) return;
-
   const langCodeEl = document.getElementById('localeLangCode');
   const currCodeEl = document.getElementById('localeCurrCode');
+
+  function applyCurrency(code, persist = true) {
+    const curr = RATES[code] ? code : 'USD';
+    const { symbol, rate } = RATES[curr];
+
+    document.querySelectorAll('[data-usd]').forEach((el) => {
+      const base = parseFloat(el.dataset.usd);
+      if (Number.isNaN(base)) return;
+      const converted = Math.round(base * rate).toLocaleString('en-US');
+      const prefix = el.dataset.usdPrefix || '';
+      if (el.dataset.usdBadge === '1') {
+        el.innerHTML = `${prefix}${symbol}${converted} <span class="price-curr">${curr}</span>`;
+      } else if (el.dataset.usdCode === '1') {
+        el.textContent = `${prefix}${symbol}${converted} ${curr}`;
+      } else {
+        el.textContent = `${prefix}${symbol}${converted}`;
+      }
+    });
+
+    if (currCodeEl) currCodeEl.textContent = curr;
+    const mobCurr = document.querySelector('[aria-controls="mobileCurrencyMenu"] .mobile-menu__current-value');
+    if (mobCurr) mobCurr.textContent = curr;
+
+    if (menu) {
+      menu.querySelectorAll('.locale-menu__option[data-locale-type="curr"]').forEach((item) => {
+        const isSelected = item.dataset.code === curr;
+        item.classList.toggle('is-active', isSelected);
+        item.setAttribute('aria-checked', String(isSelected));
+      });
+    }
+
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, curr); } catch (_) {}
+    }
+  }
+
+  window.trippioSetCurrency = applyCurrency;
+
+  // Restore saved currency on load
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && RATES[saved] && saved !== 'USD') {
+      applyCurrency(saved, false);
+    }
+  } catch (_) {}
+
+  if (!switcher || !btn || !menu) return;
 
   function setOpen(open) {
     btn.setAttribute('aria-expanded', String(open));
@@ -485,21 +547,19 @@ if (tripItems.length) {
       const code = option.dataset.code;
       if (!type || !code) return;
 
-      menu.querySelectorAll(`.locale-menu__option[data-locale-type="${type}"]`).forEach((item) => {
-        const isSelected = item === option;
-        item.classList.toggle('is-active', isSelected);
-        item.setAttribute('aria-checked', String(isSelected));
-      });
-
-      if (type === 'lang' && langCodeEl) {
-        langCodeEl.textContent = code;
+      if (type === 'lang') {
+        menu.querySelectorAll('.locale-menu__option[data-locale-type="lang"]').forEach((item) => {
+          const isSelected = item === option;
+          item.classList.toggle('is-active', isSelected);
+          item.setAttribute('aria-checked', String(isSelected));
+        });
+        if (langCodeEl) langCodeEl.textContent = code;
         const mobLang = document.querySelector('[aria-controls="mobileLanguageMenu"] .mobile-menu__current-value');
         if (mobLang) mobLang.textContent = code;
-      } else if (type === 'curr' && currCodeEl) {
-        currCodeEl.textContent = code;
-        const mobCurr = document.querySelector('[aria-controls="mobileCurrencyMenu"] .mobile-menu__current-value');
-        if (mobCurr) mobCurr.textContent = code;
+      } else if (type === 'curr') {
+        applyCurrency(code, true);
       }
+      setOpen(false);
     });
   });
 
@@ -760,4 +820,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sortEl) sortEl.value = 'recommended';
     applyFilterAndSort();
   });
+
+  // Hero Sentence Finder: syncs chosen sentence values into #tourFilterBar & scrolls to tours
+  const heroFinder = document.getElementById('heroSentenceFinder');
+  if (heroFinder) {
+    heroFinder.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (destEl) destEl.value = document.getElementById('hfDest')?.value || '';
+      if (durEl) durEl.value = document.getElementById('hfDuration')?.value || '';
+      if (priceEl) priceEl.value = document.getElementById('hfPrice')?.value || '';
+      applyFilterAndSort();
+      const target = document.getElementById('popularTours') || form;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 });

@@ -524,8 +524,8 @@
   <!-- End: Breadcrumb -->
 
   <!-- Start: Docs Page Header -->
-  <div class="container" style="padding: 0.6rem 0 0.4rem;">
-    <span class="article-header__tag">Legal &amp; Booking Info</span>
+  <div class="container">
+    <!-- <span class="article-header__tag">Legal &amp; Booking Info</span> -->
     <h1
       style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.6rem); color: var(--main-color); margin: 0.9rem 0 0.7rem;">
       Terms, Cancellation &amp; Refund Policy</h1>
@@ -613,14 +613,37 @@
             </li>
           </ul>
 
+          <!-- All Free / Policy Pages (Current page highlighted) -->
+          <div class="docs-pages-nav" aria-label="All policy and information pages">
+            <p class="docs-sidenav__title docs-pages-nav__title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+              More Info Pages
+            </p>
+            <ul class="docs-pages-list">
+              <li><a href="free-page.html?page=terms">Terms &amp; Conditions</a></li>
+              <li>
+                <a href="free-page.html?page=cancellation" class="is-current" aria-current="page">
+                  <span>Cancellation Policy</span>
+                  <span class="docs-page-badge">Current</span>
+                </a>
+              </li>
+              <li><a href="free-page.html?page=privacy">Privacy Policy</a></li>
+              <li><a href="free-page.html?page=insurance">Travel Insurance Guide</a></li>
+              <li><a href="free-page.html?page=visa">Egypt Visa &amp; Entry Info</a></li>
+              <li><a href="about.html">About Trippio (Licence #1538)</a></li>
+            </ul>
+          </div>
+
           <div class="docs-sidenav-cta">
             <p>Have a question about your booking or a policy?</p>
-            <a href="#">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path
-                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-              </svg>
-              Chat With Us
+            <a class="docs-wa-btn" href="https://wa.me/201067865053?text=Hello%20Trippio!%20I%20have%20a%20question%20about%20your%20booking%20and%20cancellation%20policies." target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Chat with a Planner
             </a>
           </div>
         </aside>

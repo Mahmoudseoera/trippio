@@ -913,46 +913,7 @@ LEGACY_CSS_BEGIN
 }
 
 [LEGACY_CSS_COMMENT_OPEN] ---------- Card ---------- [LEGACY_CSS_COMMENT_CLOSE]
-
-.tour-card {
-  --tilt: -3deg;
-  position: relative;
-  background: var(--white-color);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
-  padding-bottom: 1.4rem;
-  transform: rotate(var(--tilt)) translateY(30px);
-  opacity: 0;
-  filter: saturate(0.2);
-  transition: transform .45s cubic-bezier(.2, .7, .3, 1),
-    box-shadow .35s ease,
-    opacity .5s ease;
-  cursor: pointer;
-}
-
-.tour-card:nth-child(3n+1) {
-  --tilt: -3deg;
-}
-
-.tour-card:nth-child(3n+2) {
-  --tilt: 2deg;
-}
-
-.tour-card:nth-child(3n+3) {
-  --tilt: -1.5deg;
-}
-
-.tour-card.is-visible {
-  opacity: 1;
-  transform: rotate(var(--tilt)) translateY(0);
-  filter: saturate(1);
-}
-
-.tour-card:hover,
-.tour-card:focus-within {
-  transform: rotate(0deg) translateY(-8px);
-  box-shadow: var(--shadow-lg);
-}
+/* Legacy .tour-card override removed — unified .tour-card lives in global.css */
 
 [LEGACY_CSS_COMMENT_OPEN] Printer slot the photo "prints" out of [LEGACY_CSS_COMMENT_CLOSE]
 .printer {
