@@ -835,3 +835,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+/* Merged Season & Live Climate Explorer Tabs (#seasonExplorer) */
+document.addEventListener('DOMContentLoaded', () => {
+  const root = document.getElementById('seasonExplorer');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[data-season-tab]')];
+  const panels = [...root.querySelectorAll('.season-panel')];
+
+  function activate(tab, focus = false) {
+    const targetId = tab.getAttribute('aria-controls');
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p) => {
+      p.hidden = p.id !== targetId;
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', (e) => {
+      const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      activate(tabs[(idx + dir + tabs.length) % tabs.length], true);
+    });
+  });
+});
