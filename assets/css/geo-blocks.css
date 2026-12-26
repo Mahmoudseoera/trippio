@@ -1,0 +1,1008 @@
+/* ==========================================================================
+   Shared GEO / AEO Content & Destination Hub Blocks
+   Used across: category.html, subcategory.html, destination.html
+   ========================================================================== */
+
+.geo-section {
+  padding: clamp(44px, 5vw, 68px) 0;
+  background: var(--white-color);
+}
+
+.geo-section--tinted {
+  background: #F6FAF9;
+  border-top: 1px solid #E6EFEF;
+  border-bottom: 1px solid #E6EFEF;
+}
+
+.geo-section--compact {
+  padding: clamp(28px, 3.5vw, 44px) 0;
+}
+
+.geo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: clamp(22px, 3vw, 32px);
+}
+
+.geo-head__copy {
+  max-width: 720px;
+}
+
+.geo-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(31, 128, 128, .10);
+  color: var(--color-second-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.geo-head h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.22;
+  color: var(--main-color-dark);
+}
+
+.geo-head p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--color-gray-700);
+}
+
+.geo-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FBF7EE;
+  border: 1px solid #EFE5CE;
+  color: var(--main-color);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Quick Answer Card (AEO / Featured Snippet / AI Overview Target)
+   -------------------------------------------------------------------------- */
+.geo-qa {
+  padding: clamp(20px, 2.6vw, 30px) clamp(22px, 3vw, 34px);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle 260px at 95% 45%, rgba(197, 165, 101, .22) 0%, transparent 72%),
+    linear-gradient(135deg, var(--main-color-dark) 0%, var(--main-color) 100%);
+  color: rgba(255, 255, 255, .88);
+  box-shadow: 0 16px 38px rgba(16, 45, 73, .14);
+}
+
+.geo-qa__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.geo-qa__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-color-light);
+}
+
+.geo-qa__meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, .74);
+  font-weight: 500;
+}
+
+.geo-qa p {
+  margin: 0;
+  font-size: clamp(14.5px, 1.35vw, 16px);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, .90);
+}
+
+.geo-qa strong {
+  color: var(--white-color);
+  font-weight: 700;
+}
+
+.geo-qa a {
+  color: var(--accent-color-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.geo-qa a:hover {
+  color: var(--white-color);
+}
+
+/* --------------------------------------------------------------------------
+   At-a-Glance Facts Strip (Subcategory & Destination KPIs)
+   -------------------------------------------------------------------------- */
+.geo-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.geo-fact-tile {
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(16, 45, 73, .04);
+}
+
+.geo-fact-tile small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--color-second-dark);
+  margin-bottom: 4px;
+}
+
+.geo-fact-tile strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  color: var(--main-color-dark);
+  line-height: 1.3;
+}
+
+.geo-fact-tile span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--color-gray-500);
+}
+
+/* --------------------------------------------------------------------------
+   Comparative Semantic HTML Tables (GEO / AEO)
+   -------------------------------------------------------------------------- */
+.geo-table-wrap {
+  overflow-x: auto;
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(16, 45, 73, .05);
+}
+
+.geo-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.geo-table thead th {
+  padding: 14px 18px;
+  background: var(--color-off-white);
+  color: var(--main-color-dark);
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  border-bottom: 1px solid #DDE7E6;
+}
+
+.geo-table tbody td {
+  padding: 14px 18px;
+  color: var(--color-gray-700);
+  border-bottom: 1px solid #EEF3F2;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+.geo-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.geo-table tbody tr:hover td {
+  background: #F6FAFA;
+}
+
+.geo-table tbody td a {
+  color: var(--main-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.geo-table tbody td a:hover {
+  color: var(--color-second-dark);
+  text-decoration: underline;
+}
+
+.geo-table tbody td strong {
+  color: var(--main-color-dark);
+  font-weight: 700;
+}
+
+.geo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.geo-badge--yes {
+  background: rgba(31, 128, 128, .12);
+  color: var(--color-second-dark);
+}
+
+.geo-badge--opt {
+  background: #FBF4E4;
+  color: #8A5E14;
+}
+
+.geo-badge--warn {
+  background: #FDEEEC;
+  color: #9A3426;
+}
+
+.geo-table-note {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.geo-table-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #FBF7EE;
+  border: 1px solid #EFE5CE;
+  color: var(--main-color);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Decision Matrix Cards ("If you have X -> Choose Y")
+   -------------------------------------------------------------------------- */
+.geo-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.geo-decision-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  box-shadow: 0 6px 18px rgba(16, 45, 73, .04);
+}
+
+.geo-decision-card__tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #EEF6F6;
+  color: var(--color-second-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.geo-decision-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  color: var(--main-color-dark);
+  line-height: 1.35;
+}
+
+.geo-decision-card p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--color-gray-700);
+}
+
+.geo-decision-card__cta {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--main-color);
+  text-decoration: none;
+}
+
+.geo-decision-card__cta:hover {
+  color: var(--color-second-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Included vs. Optional Add-Ons Grid (Subcategory Ticket Transparency)
+   -------------------------------------------------------------------------- */
+.geo-inclusions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.geo-inc-box {
+  padding: clamp(22px, 2.6vw, 28px);
+  border-radius: 20px;
+  border: 1px solid #DDE7E6;
+}
+
+.geo-inc-box--yes {
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(31, 128, 128, .10) 0%, transparent 62%),
+    #F1F8F7;
+  border-color: rgba(31, 128, 128, .22);
+}
+
+.geo-inc-box--opt {
+  background: #FBF9F4;
+  border-color: #EAE0CC;
+}
+
+.geo-inc-box__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(16, 45, 73, .08);
+}
+
+.geo-inc-box__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.geo-inc-box--yes .geo-inc-box__icon {
+  background: rgba(31, 128, 128, .14);
+  color: var(--color-second-dark);
+}
+
+.geo-inc-box--opt .geo-inc-box__icon {
+  background: rgba(197, 165, 101, .20);
+  color: #8A5E14;
+}
+
+.geo-inc-box__head h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--main-color-dark);
+}
+
+.geo-inc-box__head p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-gray-500);
+}
+
+.geo-inc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.geo-inc-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-gray-700);
+}
+
+.geo-inc-list li i {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.geo-inc-box--yes .geo-inc-list li i {
+  color: var(--color-second-dark);
+}
+
+.geo-inc-box--opt .geo-inc-list li i {
+  color: #9C6F1E;
+}
+
+/* --------------------------------------------------------------------------
+   Egyptologist Insider Tips (E-E-A-T First-Hand Experience Block)
+   -------------------------------------------------------------------------- */
+.geo-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.geo-tip-card {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+}
+
+.geo-tip-card__num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--main-color-dark);
+  color: var(--accent-color-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.geo-tip-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--main-color-dark);
+}
+
+.geo-tip-card p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: var(--color-gray-700);
+}
+
+.geo-author-bar {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #FBF7EE;
+  border: 1px solid #EFE5CE;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  font-size: 13px;
+  color: var(--main-color-dark);
+}
+
+.geo-author-bar strong {
+  color: var(--main-color-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Native Accessible FAQ Accordion (AEO + FAQPage Schema)
+   -------------------------------------------------------------------------- */
+.geo-faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 920px;
+}
+
+.geo-faq-item {
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.geo-faq-item[open] {
+  border-color: rgba(31, 128, 128, .4);
+  box-shadow: 0 10px 24px rgba(16, 45, 73, .06);
+}
+
+.geo-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--main-color-dark);
+}
+
+.geo-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.geo-faq-item summary::after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--main-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;
+  transition: transform .25s ease, background-color .25s ease;
+}
+
+.geo-faq-item[open] summary::after {
+  transform: rotate(180deg);
+  background-color: var(--color-second-dark);
+}
+
+.geo-faq-item__body {
+  padding: 0 22px 18px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--color-gray-700);
+}
+
+.geo-faq-item__body p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Unified Destination Hub Template (destination.html)
+   -------------------------------------------------------------------------- */
+.destination-page .header-wrap {
+  position: relative;
+}
+
+.dest-hero {
+  position: relative;
+  background:
+    radial-gradient(circle 420px at 90% 20%, rgba(197, 165, 101, .18) 0%, transparent 70%),
+    linear-gradient(125deg, #0B1E33 0%, #153B60 100%);
+  color: var(--white-color);
+  padding: clamp(44px, 5vw, 68px) 0 clamp(40px, 4.5vw, 56px);
+}
+
+.dest-crumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .75);
+  margin-bottom: 16px;
+}
+
+.dest-crumb a {
+  color: var(--accent-color-light);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.dest-crumb a:hover {
+  text-decoration: underline;
+}
+
+.dest-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.dest-hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+  color: var(--white-color);
+  margin: 0 0 14px;
+}
+
+.dest-hero__lead {
+  margin: 0 0 22px;
+  max-width: 640px;
+  color: rgba(255, 255, 255, .88);
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.dest-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dest-hero__media {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 216, 182, .25);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .28);
+  aspect-ratio: 16 / 11;
+}
+
+.dest-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dest-hero__badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(11, 30, 51, .86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 216, 182, .3);
+  color: var(--white-color);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dest-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.dest-hero__fact {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(232, 216, 182, .22);
+  border-radius: 14px;
+  padding: 15px 17px;
+}
+
+.dest-hero__fact small {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--accent-color-light);
+  margin-bottom: 4px;
+}
+
+.dest-hero__fact strong {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  color: var(--white-color);
+}
+
+/* Destination Tours Grid */
+.dest-tours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.dest-card {
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(16, 45, 73, .05);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.dest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(16, 45, 73, .10);
+}
+
+.dest-card__media {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+}
+
+.dest-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dest-card__tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 45, 73, .88);
+  color: var(--accent-color-light);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.dest-card__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.dest-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-second-dark);
+}
+
+.dest-card__body h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  color: var(--main-color-dark);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.dest-card__body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-gray-700);
+}
+
+.dest-card__foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #EAF0EF;
+}
+
+.dest-card__price small {
+  display: block;
+  font-size: 11px;
+  color: var(--color-gray-500);
+  text-transform: uppercase;
+}
+
+.dest-card__price strong {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--main-color-dark);
+}
+
+/* Must-See Landmarks Entity Cards */
+.dest-landmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dest-landmark {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dest-landmark__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-second-dark);
+}
+
+.dest-landmark h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  color: var(--main-color-dark);
+}
+
+.dest-landmark p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--color-gray-700);
+}
+
+.dest-landmark a {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--main-color);
+  text-decoration: none;
+}
+
+.dest-landmark a:hover {
+  color: var(--color-second-dark);
+}
+
+/* Sample 1-3 Day Itineraries */
+.dest-itinerary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dest-itin-card {
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dest-itin-card__day {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--main-color-dark);
+  color: var(--accent-color-light);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.dest-itin-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17.5px;
+  color: var(--main-color-dark);
+}
+
+.dest-itin-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: var(--color-gray-700);
+}
+
+/* Combine With Nearby Destinations */
+.dest-combine-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dest-combine-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--white-color);
+  border: 1px solid #DDE7E6;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.dest-combine-card:hover {
+  border-color: var(--color-second-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(16, 45, 73, .08);
+}
+
+.dest-combine-card small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-second-dark);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.dest-combine-card strong {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  color: var(--main-color-dark);
+}
+
+.dest-combine-card span {
+  font-size: 13px;
+  color: var(--color-gray-700);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .geo-decision-grid,
+  .dest-combine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dest-tours-grid,
+  .dest-landmarks-grid,
+  .dest-itinerary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dest-hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .geo-facts-strip,
+  .dest-hero__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .geo-inclusions-grid,
+  .geo-tips-grid,
+  .dest-tours-grid,
+  .dest-landmarks-grid,
+  .dest-itinerary-grid,
+  .geo-decision-grid,
+  .dest-combine-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .geo-faq-item summary {
+    padding: 15px 16px;
+    font-size: 15.5px;
+  }
+
+  .geo-faq-item__body {
+    padding: 0 16px 16px;
+  }
+}

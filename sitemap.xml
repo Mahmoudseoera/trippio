@@ -4,11 +4,13 @@
   <url><loc>https://www.trippio.com/about.html</loc></url>
   <url><loc>https://www.trippio.com/contact.html</loc></url>
   <url><loc>https://www.trippio.com/tailor-made.html</loc></url>
+  <url><loc>https://www.trippio.com/category.html</loc></url>
+  <url><loc>https://www.trippio.com/subcategory.html</loc></url>
   <url><loc>https://www.trippio.com/tour-details.html</loc></url>
-  <url><loc>https://www.trippio.com/destinations/cairo.html</loc></url>
-  <url><loc>https://www.trippio.com/destinations/luxor.html</loc></url>
-  <url><loc>https://www.trippio.com/destinations/aswan.html</loc></url>
-  <url><loc>https://www.trippio.com/destinations/red-sea.html</loc></url>
-  <url><loc>https://www.trippio.com/destinations/siwa.html</loc></url>
+  <url><loc>https://www.trippio.com/destination.html?slug=cairo</loc></url>
+  <url><loc>https://www.trippio.com/destination.html?slug=luxor</loc></url>
+  <url><loc>https://www.trippio.com/destination.html?slug=aswan</loc></url>
+  <url><loc>https://www.trippio.com/destination.html?slug=red-sea</loc></url>
+  <url><loc>https://www.trippio.com/destination.html?slug=siwa</loc></url>
   <url><loc>https://www.trippio.com/blog-posts.html</loc></url>
 </urlset>

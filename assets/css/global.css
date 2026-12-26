@@ -3549,6 +3549,14 @@ picture {
   stroke-linecap: round
 }
 
+.arrow-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
 #mainNav .trip-item button {
   background: transparent;
   border: 0;

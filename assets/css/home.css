@@ -3092,7 +3092,7 @@ body:has(.faq-section) {
   border-radius: 18px
 }
 
-.questions-help svg {
+.questions-help > svg {
   color: var(--color-second-dark)
 }
 

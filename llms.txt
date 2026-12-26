@@ -37,11 +37,13 @@
 
 ## Key Pages
 - Home: https://www.trippio.com/
-- Cairo & Giza Tours: https://www.trippio.com/destinations/cairo.html
-- Luxor Tours: https://www.trippio.com/destinations/luxor.html
-- Aswan & Abu Simbel Tours: https://www.trippio.com/destinations/aswan.html
-- Red Sea Tours: https://www.trippio.com/destinations/red-sea.html
-- Siwa Oasis Tours: https://www.trippio.com/destinations/siwa.html
+- Tour Categories (Cairo & Giza): https://www.trippio.com/category.html
+- Giza Pyramids & Sphinx Tours: https://www.trippio.com/subcategory.html
+- Cairo & Giza Destination Guide: https://www.trippio.com/destination.html?slug=cairo
+- Luxor Destination Guide: https://www.trippio.com/destination.html?slug=luxor
+- Aswan & Abu Simbel Destination Guide: https://www.trippio.com/destination.html?slug=aswan
+- Red Sea Destination Guide: https://www.trippio.com/destination.html?slug=red-sea
+- Siwa Oasis Destination Guide: https://www.trippio.com/destination.html?slug=siwa
 - Tailor-Made Trip Planner: https://www.trippio.com/tailor-made.html
 - About Trippio: https://www.trippio.com/about.html
 - Contact: https://www.trippio.com/contact.html
